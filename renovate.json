@@ -45,6 +45,12 @@
       "matchDepTypes": ["uses-with"],
       "matchPackageNames": ["actions/python-versions"],
       "enabled": false
+    },
+    {
+      "description": "Release the ingester when a runtime dependency changes.",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["project.dependencies"],
+      "addLabels": ["patch"]
     }
   ]
 }
