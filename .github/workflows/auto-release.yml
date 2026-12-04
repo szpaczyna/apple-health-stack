@@ -91,5 +91,6 @@ jobs:
       id-token: write # sign the provenance attestation
       attestations: write # store the provenance attestation
     uses: ./.github/workflows/release.yml
+    secrets: inherit
     with:
       tag: ${{ needs.tag.outputs.tag }}
