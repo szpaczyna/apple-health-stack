@@ -10,12 +10,6 @@ on:
         description: Existing vX.Y.Z tag to release
         required: true
         type: string
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Existing vX.Y.Z tag to release
-        required: true
-        type: string
 
 permissions: {}
 
