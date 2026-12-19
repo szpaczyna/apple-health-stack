@@ -51,9 +51,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/test.yml
-    with:
-      # env is not available in a reusable workflow call.
-      ref: refs/tags/${{ inputs.tag || github.ref_name }}
 
   image:
     name: Build and push ingester image
