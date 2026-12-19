@@ -1,0 +1,44 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release-please:
+    name: Release PR or release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
+    permissions:
+      contents: write # create the tag and the GitHub release
+      pull-requests: write # open and update the release PR
+      issues: write # create the autorelease labels
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # A tag pushed with GITHUB_TOKEN does not start release.yml, so call it here.
+  release:
+    name: Release
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: write # update the GitHub release
+      packages: write # push the image to GHCR
+      id-token: write # sign the provenance attestation
+      attestations: write # store the provenance attestation
+    uses: ./.github/workflows/release.yml
+    secrets: inherit
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}

@@ -145,6 +145,13 @@ jobs:
           fi
           printf -v notes '### Docker image\n\n`docker pull %s:%s`\n`docker pull %s:%s`\n' \
             "$IMAGE" "$VERSION" "$DOCKERHUB_IMAGE" "$VERSION"
+          # Release Please creates the release with its changelog before this job runs.
+          if body=$(gh release view "$TAG" --json body --jq .body 2>/dev/null); then
+            if [[ "$body" != *"### Docker image"* ]]; then
+              gh release edit "$TAG" --notes "$body"$'\n\n'"$notes"
+            fi
+            exit 0
+          fi
           gh release create "$TAG" \
             --verify-tag \
             --generate-notes \
