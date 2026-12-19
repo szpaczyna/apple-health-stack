@@ -212,17 +212,19 @@ ruff check ingester
 
 ## Releases
 
-`.github/workflows/release.yml` builds the ingester image for `linux/amd64` and `linux/arm64` and pushes it to `ghcr.io/szpaczyna/apple-health-stack-ingester`. It then creates a GitHub release with generated notes.
+`.github/workflows/release.yml` builds the ingester image for `linux/amd64` and `linux/arm64` and pushes it to `ghcr.io/szpaczyna/apple-health-stack-ingester`. It then adds the `docker pull` commands to the GitHub release, or creates the release with generated notes when none exists.
 
-Merging a pull request into `main` releases the next version when the pull request has a release label. `.github/workflows/auto-release.yml` takes the highest stable `vX.Y.Z` tag and bumps it according to the label:
+`.github/workflows/release-please.yml` runs [Release Please](https://github.com/googleapis/release-please) on each push to `main`. Release Please reads the [Conventional Commits](https://www.conventionalcommits.org/) since the last release and keeps a release pull request open with the next version and the `CHANGELOG.md` entry:
 
-| Label   | `v1.2.3` becomes |
-|---------|------------------|
-| `patch` | `v1.2.4`         |
-| `minor` | `v1.3.0`         |
-| `major` | `v2.0.0`         |
+| Commit since the last release      | `v1.2.3` becomes |
+|------------------------------------|------------------|
+| `fix:`                             | `v1.2.4`         |
+| `feat:`                            | `v1.3.0`         |
+| `feat!:` or `BREAKING CHANGE:`     | `v2.0.0`         |
 
-When a pull request has more than one release label, the largest bump wins. The workflow tags the merge commit and then runs the release workflow for the new tag. Merging a pull request without a release label creates no tag and no release, and so does a direct push to `main` or a merge into any other branch.
+Other types, such as `chore:`, `ci:` and `docs:`, go into the changelog of the next release but do not start one. Renovate titles runtime dependency updates `fix(deps):`, so they release a patch version. Merging the release pull request tags the merge commit, creates the GitHub release and runs the release workflow for the new tag.
+
+Release Please opens its pull request with `GITHUB_TOKEN`, so the Test workflow does not run on it. The release workflow runs the tests on the tag before it builds the image.
 
 Pushing a `vX.Y.Z` tag by hand starts the same release workflow:
 
