@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.7](https://github.com/szpaczyna/apple-health-stack/compare/v1.3.6...v1.3.7) (2026-12-20)
+
+
+### Miscellaneous
+
+* add Buy Me a Coffee funding link and badge ([#45](https://github.com/szpaczyna/apple-health-stack/issues/45)) ([5ab9e2b](https://github.com/szpaczyna/apple-health-stack/commit/5ab9e2bfa32d42b6f984d81fab59355921a9216d))
+
+
+### CI/CD
+
+* unify release-please, tests, and Renovate patch labels ([#41](https://github.com/szpaczyna/apple-health-stack/issues/41)) ([8be596f](https://github.com/szpaczyna/apple-health-stack/commit/8be596fde9f018c9dde12d7f549eb00b1ddc095d))
+
+
+### Documentation
+
+* add AGENTS.md ([#44](https://github.com/szpaczyna/apple-health-stack/issues/44)) ([2200e86](https://github.com/szpaczyna/apple-health-stack/commit/2200e865fe97bc546f43214ee0cd1c6c37493da3))
+* correct which commit types open a release PR ([#43](https://github.com/szpaczyna/apple-health-stack/issues/43)) ([8978445](https://github.com/szpaczyna/apple-health-stack/commit/897844512538f0136ce7f49e5a0542fdd8ec282a))
+
 ## [1.3.6](https://github.com/szpaczyna/apple-health-stack/compare/v1.3.5...v1.3.6) (2026-12-19)
 
 
