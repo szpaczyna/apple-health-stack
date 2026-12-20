@@ -50,7 +50,7 @@ jobs:
     name: Test
     permissions:
       contents: read
-    uses: ./.github/workflows/test.yml
+    uses: ./.github/workflows/continuous-integration.yml
 
   image:
     name: Build and push ingester image
