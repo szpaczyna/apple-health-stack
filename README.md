@@ -222,9 +222,9 @@ ruff check ingester
 | `feat:`                            | `v1.3.0`         |
 | `feat!:` or `BREAKING CHANGE:`     | `v2.0.0`         |
 
-Other types, such as `chore:`, `ci:` and `docs:`, go into the changelog of the next release but do not start one. Renovate titles runtime dependency updates `fix(deps):`, so they release a patch version. Merging the release pull request tags the merge commit, creates the GitHub release and runs the release workflow for the new tag.
+Commits of the other types in `release-please-config.json` (`chore:`, `ci:`, `docs:` and `refactor:`) also keep the release pull request open, with at least a patch bump. They appear in the changelog under Miscellaneous, CI/CD, Documentation and Refactoring. Renovate titles runtime dependency updates `fix(deps):`, so they release a patch version. Merging the release pull request tags the merge commit, creates the GitHub release and runs the release workflow for the new tag.
 
-Release Please opens its pull request with `GITHUB_TOKEN`, so the Test workflow does not run on it. The release workflow runs the tests on the tag before it builds the image.
+Release Please opens its pull request with `GITHUB_TOKEN`, so the Continuous Integration workflow does not run on it. The release workflow runs the tests on the tag before it builds the image.
 
 Pushing a `vX.Y.Z` tag by hand starts the same release workflow:
 
