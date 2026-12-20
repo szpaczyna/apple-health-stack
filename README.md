@@ -1,5 +1,7 @@
 # Apple Health in PostgreSQL and Grafana
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-shpaq-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/shpaq)
+
 Import an Apple Health `export.zip` into PostgreSQL and browse it on Grafana dashboards. Docker Compose runs the whole stack on your machine.
 
 ```
