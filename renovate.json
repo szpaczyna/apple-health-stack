@@ -1,9 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "extends": ["config:recommended"],
   "automerge": false,
   "dependencyDashboard": true,
-  "labels": ["dependencies"],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "fix",
+  "labels": ["dependencies", "patch"],
   "customManagers": [
     {
       "description": "Track the Python version in setup-python steps.",
